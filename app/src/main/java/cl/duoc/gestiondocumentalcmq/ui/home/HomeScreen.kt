@@ -14,6 +14,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CloudDownload
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.EventNote
 import androidx.compose.material.icons.filled.History
@@ -48,7 +49,8 @@ fun HomeScreen(
     onHistorialClick: () -> Unit,
     onNotificacionesClick: () -> Unit,
     onAuditoriaClick: () -> Unit,
-    onGestionUsuariosClick: () -> Unit = {}
+    onGestionUsuariosClick: () -> Unit = {},
+    onApiClick: () -> Unit = {}
 ) {
     Column(
         modifier = Modifier
@@ -274,6 +276,14 @@ fun HomeScreen(
                 )
             }
         }
+
+        Spacer(modifier = Modifier.height(4.dp))
+
+        TarjetaPequena(
+            titulo = "Integración API (GET /documentos)",
+            icono = Icons.Default.CloudDownload,
+            onClick = onApiClick
+        )
     }
 }
 

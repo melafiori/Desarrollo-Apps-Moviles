@@ -8,6 +8,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import cl.duoc.gestiondocumentalcmq.model.entities.Documento
 import cl.duoc.gestiondocumentalcmq.ui.documentos.DetalleDocumentoScreen
+import cl.duoc.gestiondocumentalcmq.ui.documentos.DocumentosApiScreen
 import cl.duoc.gestiondocumentalcmq.ui.documentos.HistorialScreen
 import cl.duoc.gestiondocumentalcmq.ui.home.HomeScreen
 import cl.duoc.gestiondocumentalcmq.ui.notificaciones.NotificacionesScreen
@@ -120,6 +121,11 @@ fun NavGraphBuilder.generalNavigation(
                     if (rol == "Administrador") {
                         navController.navigate("gestionUsuarios")
                     }
+                },
+
+                // Botón Integración API GET
+                onApiClick = {
+                    navController.navigate("documentosApi")
                 }
             )
 
@@ -302,5 +308,12 @@ fun NavGraphBuilder.generalNavigation(
                 }
             }
         }
+    }
+
+    // INTEGRACIÓN CON API REMOTA (GET /documentos) - RETROFIT
+    composable("documentosApi") {
+        DocumentosApiScreen(
+            onVolver = { navController.popBackStack() }
+        )
     }
 }
