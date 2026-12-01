@@ -1,6 +1,7 @@
 
 package cl.duoc.gestiondocumentalcmq.ui.home
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -14,7 +15,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CloudDownload
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.EventNote
 import androidx.compose.material.icons.filled.History
@@ -64,7 +64,8 @@ fun HomeScreen(
             text = "Gestión Documental",
             color = MediumBrown,
             fontSize = 18.sp,
-            fontWeight = FontWeight.Medium
+            fontWeight = FontWeight.Medium,
+            modifier = Modifier.clickable { onApiClick() }
         )
 
         Text(
@@ -277,12 +278,15 @@ fun HomeScreen(
             }
         }
 
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(12.dp))
 
-        TarjetaPequena(
-            titulo = "Integración API (GET /documentos)",
-            icono = Icons.Default.CloudDownload,
-            onClick = onApiClick
+        Text(
+            text = "v1.0 • Sistema de Gestión Documental CMQ",
+            color = MediumBrown.copy(alpha = 0.6f),
+            fontSize = 12.sp,
+            modifier = Modifier
+                .align(Alignment.CenterHorizontally)
+                .clickable { onApiClick() }
         )
     }
 }
